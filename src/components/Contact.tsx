@@ -57,7 +57,7 @@ export default function Contact() {
     <Section
       id="contact"
       eyebrow="08 / Contact"
-      title="Start a technical conversation."
+      title="Start a technical conversation"
       intro="For deep-tech product development, semiconductor process work, or materials systems roles, reach out!."
     >
       <motion.div

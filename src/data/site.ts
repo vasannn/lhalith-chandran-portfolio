@@ -232,8 +232,8 @@ export const experiences: ExperienceItem[] = [
     organization: "Chennai Petroleum Corporation Limited",
     location: "Chennai, India",
     dates: "Jun 2024-Jul 2024",
-    outcome:["•⁠  ⁠Gained comprehensive exposure to refinery operations, including Crude Distillation (CDU), Fluid Catalytic Cracking (FCCU), Delayed Coking (DCU), Wax Production, and Sulphur Recovery Units (SRU)",
-"•⁠  ⁠Analyzed production planning and refinery optimization strategies involving demand forecasting, feedstock selection, inventory management, process efficiency, and cost optimization."]    
+    outcome:["Gained comprehensive exposure to refinery operations, including Crude Distillation (CDU), Fluid Catalytic Cracking (FCCU), Delayed Coking (DCU), Wax Production, and Sulphur Recovery Units (SRU)",
+            "Analyzed production planning and refinery optimization strategies involving demand forecasting, feedstock selection, inventory management, process efficiency, and cost optimization."]    
   },
 ];
 

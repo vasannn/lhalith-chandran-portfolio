@@ -70,7 +70,7 @@ export default function Hero() {
             Chemical Process Engineer · Deep Tech Product Development
           </motion.p>
           <motion.p variants={fadeUp} className="mt-5 max-w-2xl text-base leading-8 text-cleanroom-steel">
-            Building Across of semiconductor fabrication, lithium extraction, and additive manufacturing.
+            Engineering across semiconductor fabrication, lithium extraction, and additive manufacturing.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-7 grid gap-3 text-sm text-cleanroom-steel sm:grid-cols-2">

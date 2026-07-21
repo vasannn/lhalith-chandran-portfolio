@@ -6,7 +6,7 @@ export default function About() {
     <Section
       id="about"
       eyebrow="01 / Profile"
-      title="Process engineering translated into product innovation."
+      title="Process engineering translated into product innovation"
       intro="I bring chemical engineering fundamentals into semiconductor and advanced manufacturing, with a product lens for deep-tech systems that need to scale from lab validation to manufacturable workflows."
     >
       <motion.div
