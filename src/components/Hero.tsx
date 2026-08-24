@@ -67,7 +67,7 @@ export default function Hero() {
             variants={fadeUp}
             className="mt-5 max-w-3xl font-display text-xl font-medium leading-8 text-cleanroom-silver sm:text-2xl"
           >
-            Chemical Process Engineer · Deep Tech Product Development
+            Founding Engineer @ Artefact
           </motion.p>
           <motion.p variants={fadeUp} className="mt-5 max-w-2xl text-base leading-8 text-cleanroom-steel">
             Engineering across semiconductor fabrication, lithium extraction, and additive manufacturing.

@@ -169,6 +169,15 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const experiences: ExperienceItem[] = [
+    {
+    role: "Founding Engineer",
+    organization: "Artefact",
+    location: "San Francisco Bay Area, USA",
+    dates: "July 2026 - Present",
+    outcome: [
+      // Add your responsibilities and achievements here
+    ],
+  },
   {
   role: "Project Associate",
   organization: "Mariana Minerals",
