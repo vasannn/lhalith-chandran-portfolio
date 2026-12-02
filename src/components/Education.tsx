@@ -21,7 +21,7 @@ export default function Education() {
             key={`${item.institution}-${item.dates}`}
             variants={fadeUp}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="relative border border-white/10 bg-graphite-900/70 p-6 md:ml-10"
+            className="relative panel p-6 md:ml-10"
           >
             <span className="absolute -left-[2.15rem] top-7 hidden h-3 w-3 bg-cleanroom-blue md:block" />
             <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
@@ -29,7 +29,7 @@ export default function Education() {
                 <p className="font-mono text-xs uppercase tracking-[0.18em] text-cleanroom-teal">
                   {item.dates}
                 </p>
-                <h3 className="mt-3 font-display text-xl font-semibold text-white">
+                <h3 className="mt-3 font-display text-xl font-semibold text-ink">
                   {item.institution}
                 </h3>
                 <p className="mt-2 text-cleanroom-silver">{item.degree}</p>

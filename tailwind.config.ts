@@ -5,25 +5,27 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        ink: "#172b44",
+        line: "#627e9d",
         graphite: {
-          950: "#0d0f12",
-          900: "#12161b",
-          850: "#171c22",
-          800: "#1d232b",
-          700: "#2b343f",
+          950: "#f4f7fb",
+          900: "#edf3fa",
+          850: "#e7eff8",
+          800: "#dce8f5",
+          700: "#c3d3e5",
         },
         cleanroom: {
-          blue: "#4da3ff",
-          teal: "#3ecfcf",
-          steel: "#b9c3cf",
-          silver: "#e5ebf2",
+          blue: "#19549e",
+          teal: "#1b635f",
+          steel: "#445972",
+          silver: "#243c56",
         },
         signal: {
           amber: "#f2c14e",
         },
       },
       fontFamily: {
-        display: ["Space Grotesk", "IBM Plex Sans", "Inter", "sans-serif"],
+        display: ["Inter", "IBM Plex Sans", "sans-serif"],
         body: ["Inter", "IBM Plex Sans", "Arial", "sans-serif"],
         mono: ["IBM Plex Mono", "Consolas", "monospace"],
       },

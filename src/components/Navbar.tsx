@@ -28,70 +28,66 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  const navigate = (id: string) => {
-    setIsOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.history.replaceState(null, "", `#${id}`);
-  };
-
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-graphite-950/82 backdrop-blur-xl">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-        <button
-          type="button"
-          onClick={() => navigate("hero")}
-          className="group flex items-center gap-3 rounded-sm focus:outline-none focus:ring-2 focus:ring-cleanroom-blue focus:ring-offset-2 focus:ring-offset-graphite-950"
+    <header className="sticky top-0 z-50 border-b border-line/25 bg-white/95 backdrop-blur-xl">
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10" aria-label="Main navigation">
+        <a
+          href="#hero"
+          onClick={() => setIsOpen(false)}
+          className="group flex items-center gap-3 rounded-md focus:outline-none focus:ring-2 focus:ring-cleanroom-blue focus:ring-offset-2 focus:ring-offset-graphite-950"
           aria-label="Go to hero section"
         >
-          <span className="grid h-9 w-9 place-items-center border border-cleanroom-blue/50 bg-cleanroom-blue/10 font-mono text-sm text-cleanroom-blue">
+          <span className="brand-mark">
             LC
           </span>
-          <span className="hidden font-display text-sm font-semibold uppercase tracking-[0.22em] text-white sm:inline">
+          <span className="hidden font-display text-sm font-semibold uppercase tracking-[0.22em] text-ink sm:inline">
             Lhalith Chandran
           </span>
-        </button>
+        </a>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 xl:flex">
           {navItems.map((item) => {
             const isActive = activeId === item.id;
             return (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => navigate(item.id)}
-                className={`rounded-sm px-3 py-2 font-mono text-xs uppercase tracking-[0.16em] transition focus:outline-none focus:ring-2 focus:ring-cleanroom-blue focus:ring-offset-2 focus:ring-offset-graphite-950 ${
-                  isActive ? "bg-cleanroom-blue/10 text-cleanroom-blue" : "text-cleanroom-steel hover:text-white"
+                href={`#${item.id}`}
+                aria-current={isActive ? "location" : undefined}
+                className={`rounded-md px-3 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-cleanroom-blue focus:ring-offset-2 focus:ring-offset-graphite-950 ${
+                  isActive ? "bg-cleanroom-blue/10 text-cleanroom-blue" : "text-cleanroom-steel hover:text-ink"
                 }`}
               >
                 {item.label}
-              </button>
+              </a>
             );
           })}
         </div>
 
         <button
           type="button"
-          className="grid h-10 w-10 place-items-center border border-white/15 text-white transition hover:border-cleanroom-blue hover:text-cleanroom-blue focus:outline-none focus:ring-2 focus:ring-cleanroom-blue focus:ring-offset-2 focus:ring-offset-graphite-950 md:hidden"
+          className="grid h-11 w-11 place-items-center rounded-md border border-line/35 text-ink transition hover:border-cleanroom-blue hover:text-cleanroom-blue focus:outline-none focus:ring-2 focus:ring-cleanroom-blue focus:ring-offset-2 focus:ring-offset-graphite-950 xl:hidden"
           onClick={() => setIsOpen((value) => !value)}
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isOpen}
+          aria-controls={isOpen ? "mobile-navigation" : undefined}
         >
           {isOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </nav>
 
       {isOpen ? (
-        <div className="border-t border-white/10 bg-graphite-900 px-5 py-4 shadow-glow md:hidden">
+        <div id="mobile-navigation" className="border-t border-line/25 bg-white px-5 py-4 shadow-glow xl:hidden">
           <div className="mx-auto grid max-w-7xl gap-2">
             {navItems.map((item) => (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => navigate(item.id)}
-                className="border border-white/10 px-4 py-3 text-left font-mono text-xs uppercase tracking-[0.18em] text-cleanroom-steel transition hover:border-cleanroom-blue hover:text-white focus:outline-none focus:ring-2 focus:ring-cleanroom-blue"
+                href={`#${item.id}`}
+                onClick={() => setIsOpen(false)}
+                aria-current={activeId === item.id ? "location" : undefined}
+                className="rounded-md border border-line/10 px-4 py-3 text-left font-mono text-xs uppercase tracking-[0.18em] text-cleanroom-steel transition hover:border-cleanroom-blue hover:text-ink focus:outline-none focus:ring-2 focus:ring-cleanroom-blue"
               >
                 {item.label}
-              </button>
+              </a>
             ))}
           </div>
         </div>

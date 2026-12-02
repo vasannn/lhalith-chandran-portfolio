@@ -68,7 +68,7 @@ export default function Contact() {
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]"
       >
-        <div className="border border-white/10 bg-graphite-900/70 p-6">
+        <div className="panel p-6">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-cleanroom-teal">
             Direct Links
           </p>
@@ -87,7 +87,7 @@ export default function Contact() {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="grid gap-4 border border-white/10 bg-graphite-900/70 p-6">
+        <form onSubmit={handleSubmit} className="panel grid gap-4 p-6">
           <label className="grid gap-2 text-sm text-cleanroom-steel">
             Name
             <input

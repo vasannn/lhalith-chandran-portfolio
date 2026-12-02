@@ -1,50 +1,16 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Download, Mail, MapPin, Phone } from "lucide-react";
+import { Download, Mail, MapPin, Phone } from "lucide-react";
 import { contactLinks } from "../data/site";
 import { fadeUp, stagger } from "./Section";
 import { GraduationCap, Award } from "lucide-react";
 
-function WaferDiagram() {
-  return (
-    <div className="relative min-h-[320px] overflow-hidden border border-white/10 bg-graphite-900/70 p-5 shadow-glow">
-      <div className="absolute inset-0 bg-lab-grid bg-[length:28px_28px]" aria-hidden="true" />
-      <div className="relative grid h-full min-h-[280px] place-items-center">
-        <div className="relative h-56 w-56 rounded-full border border-cleanroom-blue/60 bg-graphite-950/70">
-          <div className="absolute inset-6 rounded-full border border-cleanroom-teal/35" />
-          <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-cleanroom-blue/25" />
-          <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-cleanroom-blue/25" />
-          {Array.from({ length: 7 }).map((_, index) => (
-            <span
-              key={index}
-              className="absolute h-2 w-2 rounded-full bg-cleanroom-teal shadow-[0_0_18px_rgba(62,207,207,0.55)]"
-              style={{
-                left: `${24 + ((index * 17) % 54)}%`,
-                top: `${18 + ((index * 23) % 58)}%`,
-              }}
-            />
-          ))}
-          <div className="absolute -right-6 bottom-8 border border-cleanroom-blue/50 bg-graphite-950 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-cleanroom-blue">
-            Process Flow
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function Hero() {
-  const scrollToProjects = () => {
-    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
     <section
       id="hero"
-      className="relative min-h-screen overflow-hidden px-5 pb-16 pt-28 sm:px-8 lg:px-10"
+      className="hero px-5 pb-16 pt-14 sm:px-8 lg:px-10 lg:py-20"
     >
-      <div className="absolute inset-0 bg-lab-grid bg-[length:34px_34px] opacity-60" aria-hidden="true" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_15%,rgba(77,163,255,0.13),transparent_30%),linear-gradient(180deg,rgba(13,15,18,0.1),#0d0f12_88%)]" />
-      <div className="relative mx-auto grid min-h-[calc(100vh-7rem)] max-w-7xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
         <motion.div
           initial="hidden"
           animate="visible"
@@ -59,7 +25,7 @@ export default function Hero() {
           </motion.p>
           <motion.h1
             variants={fadeUp}
-            className="mt-5 font-display text-5xl font-semibold leading-tight text-white sm:text-6xl lg:text-7xl"
+            className="mt-5 font-display text-5xl font-semibold leading-tight text-ink sm:text-6xl lg:text-7xl"
           >
             Lhalith Chandran
           </motion.h1>
@@ -89,9 +55,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <button type="button" onClick={scrollToProjects} className="primary-button">
-              View Projects <ArrowDown size={18} />
-            </button>
+            <a href="#projects" className="primary-button">View Projects</a>
             <a href="/resume.pdf" download className="secondary-button">
               Download Resume <Download size={18} />
             </a>
@@ -102,7 +66,7 @@ export default function Hero() {
 
           <motion.div
               variants={fadeUp}
-              className="mt-10 max-w-2xl rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm"
+              className="panel mt-8 max-w-2xl p-5 sm:p-6"
             >
               <div className="flex items-start gap-5">
                 <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-cleanroom-blue/10">
@@ -114,7 +78,7 @@ export default function Hero() {
                     Education
                   </p>
 
-                  <h3 className="mt-2 text-2xl font-semibold text-white">
+                  <h3 className="mt-2 text-2xl font-semibold text-ink">
                     M.S. Chemical Engineering
                   </h3>
 
@@ -125,12 +89,12 @@ export default function Hero() {
                   <div className="mt-5 flex flex-wrap gap-3">
                     <div className="flex items-center gap-2 rounded-full border border-cleanroom-blue/30 bg-cleanroom-blue/10 px-4 py-2">
                       <Award className="h-4 w-4 text-cleanroom-blue" />
-                      <span className="text-sm text-white font-medium">
+                      <span className="text-sm text-ink font-medium">
                         GPA 3.883
                       </span>
                     </div>
 
-                    <div className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2">
+                    <div className="rounded-full border border-line/25 bg-graphite-900 px-4 py-2">
                       <span className="text-sm text-cleanroom-silver">
                         Berkeley, California
                       </span>
@@ -146,17 +110,9 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="flex justify-center">
-            <div className="relative">
-              <div className="absolute inset-0 rounded-3xl bg-cleanroom-blue/20 blur-3xl" />
-
-              <img
-                src="/images/profile.jpeg"
-                alt="Lhalith Chandran"
-                className="relative h-[500px] w-[380px] rounded-3xl object-cover border border-white/10 shadow-2xl"
-              />
-            </div>
-          </div>
+          <figure className="portrait-frame">
+            <img src="/images/profile.jpeg" alt="Lhalith Chandran" width={792} height={1280} fetchPriority="high" />
+          </figure>
         </motion.div>
       </div>
     </section>

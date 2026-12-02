@@ -25,7 +25,7 @@ export const stagger = {
 
 export default function Section({ id, eyebrow, title, intro, children }: SectionProps) {
   return (
-    <section id={id} className="scroll-mt-24 px-5 py-20 sm:px-8 lg:px-10">
+    <section id={id} aria-labelledby={`${id}-title`} className="content-section scroll-mt-24 px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
       <div className="mx-auto max-w-7xl">
         <motion.div
           className="mb-10 max-w-3xl"
@@ -36,9 +36,9 @@ export default function Section({ id, eyebrow, title, intro, children }: Section
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-cleanroom-teal">
-            {eyebrow}
+            {eyebrow.replace(/^\d+ \/ /, "")}
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold text-white sm:text-4xl">
+          <h2 id={`${id}-title`} className="mt-3 font-display text-3xl font-semibold text-ink sm:text-5xl">
             {title}
           </h2>
           {intro ? <p className="mt-4 text-base leading-8 text-cleanroom-steel">{intro}</p> : null}

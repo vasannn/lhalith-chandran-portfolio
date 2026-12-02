@@ -24,11 +24,11 @@ export default function Patents() {
               key={item.title}
               variants={fadeUp}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col border border-white/10 bg-graphite-900/70 p-6"
+              className="flex flex-col panel p-6"
             >
               <Icon className="text-cleanroom-blue" size={26} />
 
-              <h3 className="mt-5 font-display text-xl font-semibold text-white">
+              <h3 className="mt-5 font-display text-xl font-semibold text-ink">
                 {item.title}
               </h3>
 
@@ -42,7 +42,7 @@ export default function Patents() {
                 <a
                   href={item.pdf}
                   download
-                  className="mt-6 inline-flex w-fit items-center gap-2 rounded-lg border border-cleanroom-blue bg-cleanroom-blue/10 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-cleanroom-blue transition hover:bg-cleanroom-blue hover:text-white"
+                  className="secondary-button mt-6 w-fit"
                 >
                   <Download size={15} />
                   Download Certificate

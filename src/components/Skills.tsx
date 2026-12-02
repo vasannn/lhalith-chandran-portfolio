@@ -23,19 +23,19 @@ export default function Skills() {
               key={group.title}
               variants={fadeUp}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="border border-white/10 bg-graphite-900/70 p-5"
+              className="panel p-5"
             >
-              <div className="flex items-center gap-3 border-b border-white/10 pb-4">
+              <div className="flex items-center gap-3 border-b border-line/10 pb-4">
                 <span className="grid h-10 w-10 place-items-center border border-cleanroom-blue/35 text-cleanroom-blue">
                   <Icon size={20} aria-hidden="true" />
                 </span>
-                <h3 className="font-display text-lg font-semibold text-white">{group.title}</h3>
+                <h3 className="font-display text-lg font-semibold text-ink">{group.title}</h3>
               </div>
-              <div className="mt-4 grid overflow-hidden border border-white/10 sm:grid-cols-2">
+              <div className="mt-4 flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
                   <div
                     key={skill}
-                    className="border-b border-r border-white/10 px-4 py-3 text-sm text-cleanroom-steel last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0 sm:[&:nth-child(2n)]:border-r-0"
+                    className="tag"
                   >
                     {skill}
                   </div>

@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion";
 import About from "./components/About";
 import Awards from "./components/Awards";
 import Contact from "./components/Contact";
@@ -12,20 +13,23 @@ import Skills from "./components/Skills";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-graphite-950 text-cleanroom-silver antialiased selection:bg-cleanroom-blue selection:text-graphite-950">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Education />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Patents />
-        <Awards />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-graphite-950 text-cleanroom-silver antialiased selection:bg-cleanroom-blue selection:text-graphite-950">
+        <a className="skip-link" href="#main">Skip to content</a>
+        <Navbar />
+        <main id="main">
+          <Hero />
+          <About />
+          <Experience />
+          <Projects />
+          <Education />
+          <Skills />
+          <Patents />
+          <Awards />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

@@ -21,13 +21,13 @@ export default function Experience() {
             key={`${item.organization}-${item.dates}`}
             variants={fadeUp}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="grid gap-5 border border-white/10 bg-graphite-900/70 p-5 lg:grid-cols-[0.35fr_0.65fr]"
+            className="grid gap-5 panel p-5 lg:grid-cols-[0.35fr_0.65fr]"
           >
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-cleanroom-teal">
                 {item.dates}
               </p>
-              <h3 className="mt-3 font-display text-xl font-semibold text-white">{item.role}</h3>
+              <h3 className="mt-3 font-display text-xl font-semibold text-ink">{item.role}</h3>
               <p className="mt-2 text-cleanroom-silver">{item.organization}</p>
               <p className="mt-1 font-mono text-xs uppercase tracking-[0.16em] text-cleanroom-steel">
                 {item.location}
